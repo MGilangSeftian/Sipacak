@@ -1,0 +1,61 @@
+@extends('layouts.app')
+@section('title', 'Progress Honor Petugas')
+@section('content')
+@php $rp = fn ($n) => 'Rp ' . number_format((float) $n, 0, ',', '.'); $satuan = $honor?->satuan ?: 'satuan'; @endphp
+
+<div class="mb-3">
+    <a class="back-link" href="{{ route('admin.monitoring-honor.index', $kegiatan) }}?sub_kegiatan_id={{ $penugasan->sub_kegiatan_id }}"><i class="bi bi-arrow-left"></i> Kembali ke Monitoring</a>
+</div>
+<div class="page-heading">
+    <div>
+        <div class="page-eyebrow">{{ $penugasan->subKegiatan->nama_sub_kegiatan }}</div>
+        <h2>{{ $penugasan->petugas->nama_lengkap }}</h2>
+        <p class="mb-0">{{ $penugasan->role }} · {{ $penugasan->kecamatan->nama_kecamatan }}</p>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3"><div class="card p-3 h-100"><span class="muted-label">TARGET</span><strong class="fs-4">{{ number_format($target, 0, ',', '.') }}</strong><small class="text-secondary">{{ $satuan }}</small></div></div>
+    <div class="col-6 col-lg-3"><div class="card p-3 h-100"><span class="muted-label">TERCAPAI</span><strong class="fs-4">{{ number_format($tercapai, 0, ',', '.') }}</strong><small class="text-secondary">{{ $persen !== null ? $persen . '% dari target' : 'tanpa target' }}</small></div></div>
+    <div class="col-6 col-lg-3"><div class="card p-3 h-100"><span class="muted-label">HARGA SATUAN</span><strong class="fs-4">{{ $rp($honor?->harga_satuan ?? 0) }}</strong><small class="text-secondary">per {{ $satuan }}</small></div></div>
+    <div class="col-6 col-lg-3"><div class="card p-3 h-100 border-success"><span class="muted-label">TOTAL PEROLEHAN</span><strong class="fs-4 text-success">{{ $rp($nominal) }}</strong></div></div>
+</div>
+
+<div class="card p-3">
+    <h5 class="mb-3">Riwayat Laporan</h5>
+    <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead><tr><th>Tanggal</th><th>Laporan</th><th class="text-end">Jumlah</th><th class="text-end">Perolehan</th><th>Foto</th></tr></thead>
+            <tbody>
+            @forelse($riwayat as $r)
+                <tr>
+                    <td class="text-nowrap">{{ $r->tanggal->locale('id')->translatedFormat('l') }}<div class="small text-secondary">{{ $r->tanggal->format('d/m/Y') }}</div></td>
+                    <td style="min-width:240px;max-width:420px;white-space:normal;overflow-wrap:anywhere;word-break:break-word">{!! nl2br(e($r->laporan)) !!}</td>
+                    <td class="text-end text-nowrap">{{ number_format($r->jumlah, 0, ',', '.') }} {{ $satuan }}</td>
+                    <td class="text-end text-nowrap fw-semibold">{{ $rp($r->nominal) }}</td>
+                    <td style="min-width:170px">
+                        <div class="d-flex flex-wrap gap-2">
+                            @forelse($r->foto as $f)
+                                <div>
+                                    <a href="{{ route('admin.monitoring-honor.foto', [$kegiatan, $f]) }}" target="_blank" rel="noopener">
+                                        <img src="{{ route('admin.monitoring-honor.foto', [$kegiatan, $f]) }}" alt="{{ $f->nama_file }}" loading="lazy" style="width:76px;height:56px;object-fit:cover;border-radius:8px;border:1px solid #e5ddd4">
+                                    </a>
+                                    @if($f->latitude !== null && $f->longitude !== null)
+                                        <a class="d-block small" href="https://www.google.com/maps?q={{ $f->latitude }},{{ $f->longitude }}" target="_blank" rel="noopener noreferrer">Lokasi</a>
+                                    @endif
+                                </div>
+                            @empty
+                                <span class="text-secondary small">Tanpa foto</span>
+                            @endforelse
+                        </div>
+                    </td>
+                </tr>
+            @empty
+                <tr><td colspan="5" class="text-center text-secondary py-4">Petugas ini belum membuat laporan.</td></tr>
+            @endforelse
+            </tbody>
+        </table>
+    </div>
+    @if($riwayat->hasPages())<div class="mt-3">{{ $riwayat->links('pagination::bootstrap-5') }}</div>@endif
+</div>
+@endsection

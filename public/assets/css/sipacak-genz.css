@@ -1,0 +1,251 @@
+/* ==========================================================================
+   SIPACAK · skin elegan  (dimuat PALING AKHIR, menimpa tema lama)
+   Primer   : orange        #F26A1B   (aksi utama)
+   Aksen    : kuning‑orange #E9A22B   (garis & highlight halus)
+   Sekunder : hijau         #1F8A62   (status & aksi pendukung)
+   Jangkar  : espresso      #4E3626
+   Prinsip  : permukaan lega, kontras tenang, border tipis, bayangan nyaris
+              tak terlihat, judul serif. Warna dipakai hemat.
+   ========================================================================== */
+:root, body, body.petugas-app{
+  --o-50:#FFF6EE; --o-100:#FDE7D5; --o-200:#F9CFAE; --o-500:#F26A1B; --o-600:#D95A10; --o-700:#A8450C;
+  --y-50:#FFF9EA; --y-100:#FBEFCF; --y-400:#E9A22B; --y-600:#9A6A0B;
+  --g-50:#EEF8F3; --g-100:#D8EFE3; --g-500:#1F8A62; --g-600:#17714F; --g-700:#115A3F;
+  --ink:#261C16; --ink-2:#5A4C41; --ink-3:#8C7E72; --bg:#FBF8F4; --bd:#ECE3D9; --bd-2:#F4EEE6;
+  --espresso:#4E3626; --espresso-2:#6B4A33;
+  --r:14px; --r-sm:10px;
+  --sh:0 1px 2px rgba(38,28,22,.04),0 4px 14px -8px rgba(38,28,22,.10);
+  --sh-md:0 2px 6px rgba(38,28,22,.05),0 16px 32px -16px rgba(38,28,22,.22);
+  --sans:'Plus Jakarta Sans','Instrument Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --serif:var(--sans); --font-display:var(--sans); --font-body:var(--sans);
+
+  --blue:var(--o-500); --blue-deep:var(--o-600); --blue-soft:var(--o-50);
+  --green:var(--g-500); --green-soft:var(--g-50); --orange:var(--o-500); --orange-soft:var(--o-50);
+  --paper:var(--bg); --surface:#fff; --line:var(--bd); --line-2:var(--bd-2);
+  --bs-primary:var(--o-500); --bs-link-color:var(--o-600); --bs-link-hover-color:var(--o-700);
+  --bs-body-color:var(--ink); --bs-border-color:var(--bd);
+  --sip-primary:var(--o-500); --sip-primary-strong:var(--o-600); --sip-primary-soft:var(--o-50);
+  --pt-orange:var(--o-500); --pt-orange-dark:var(--o-700); --pt-orange-soft:var(--o-100);
+  --pt-green:var(--g-500); --pt-green-soft:var(--g-100); --pt-ink:var(--ink); --pt-muted:var(--ink-3);
+  --pt-line:var(--bd); --pt-paper:var(--bg);
+}
+body, body.petugas-app, body.auth-body, button, input, select, textarea{font-family:var(--sans)!important}
+body, body.petugas-app, body.auth-body{background:var(--bg)!important;color:var(--ink)!important;font-family:var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,h5,.page-heading h1,.page-heading h2,.petugas-app h1,.petugas-app h2,.petugas-app h3,.petugas-app h4,.petugas-app h5{
+  font-family:var(--serif)!important;color:var(--ink)!important;letter-spacing:-.02em;font-weight:700;line-height:1.2}
+a{color:var(--o-600)} a:hover{color:var(--o-700)}
+::selection{background:var(--y-100);color:var(--ink)}
+:focus-visible{outline:2px solid var(--o-500)!important;outline-offset:2px!important}
+.text-secondary,.text-muted,.petugas-app .text-secondary,.petugas-app .text-muted{color:var(--ink-3)!important}
+
+/* ---------- tombol ---------- */
+.btn,.pt-btn,.pt-filter-submit,.au-btn,.pf-btn-primary,.pf-btn-outline,.pf-btn-ghost,.btn-add-documentation{
+  font-weight:600!important;border-radius:10px!important;border:1px solid transparent!important;box-shadow:none!important;letter-spacing:.005em;
+  transition:background .18s,border-color .18s,color .18s!important}
+.btn-primary,.pt-btn,.pt-filter-submit,.petugas-app .pt-btn,.petugas-app .pt-filter-submit,.au-btn,.pf-btn-primary{
+  background:var(--o-500)!important;color:#fff!important;border-color:var(--o-500)!important}
+.btn-primary:hover,.pt-btn:hover,.pt-filter-submit:hover,.petugas-app .pt-btn:hover,.petugas-app .pt-filter-submit:hover,.au-btn:hover,.pf-btn-primary:hover{
+  background:var(--o-600)!important;border-color:var(--o-600)!important;color:#fff!important}
+.btn-success{background:var(--g-500)!important;color:#fff!important;border-color:var(--g-500)!important}
+.btn-success:hover{background:var(--g-600)!important;border-color:var(--g-600)!important}
+.btn-warning{background:var(--y-400)!important;color:var(--ink)!important;border-color:var(--y-400)!important}
+.btn-outline-primary,.btn-outline-success,.btn-outline-secondary,.btn-light,.btn-small,.btn-secondary,.pf-btn-outline,.pf-btn-ghost,.btn-add-documentation{
+  background:#fff!important;color:var(--ink-2)!important;border-color:var(--bd)!important}
+.btn-outline-primary:hover,.btn-light:hover,.btn-small:hover,.pf-btn-outline:hover,.pf-btn-ghost:hover,.btn-add-documentation:hover{
+  background:var(--o-50)!important;border-color:var(--o-200)!important;color:var(--o-700)!important}
+.pf-add-kegiatan,.btn-outline-success{color:var(--g-600)!important}
+.pf-add-kegiatan:hover,.btn-outline-success:hover{background:var(--g-50)!important;border-color:var(--g-100)!important;color:var(--g-700)!important}
+.btn-sm,.btn-small{padding:.35rem .85rem!important}
+
+/* ---------- input ---------- */
+.form-control,.form-select,.au-input .form-control,.au-input .form-select,.pf .form-control,.pf .form-select,
+.petugas-app .pt-filters .form-control,.petugas-app .pt-filters .form-select{
+  border:1px solid var(--bd)!important;border-radius:var(--r-sm)!important;background-color:#fff!important;color:var(--ink)!important;min-height:44px;box-shadow:none!important}
+.form-control::placeholder{color:#b8ab9d!important}
+.form-control:hover,.form-select:hover{border-color:#ddcfc0!important}
+.form-control:focus,.form-select:focus,.pf .form-control:focus,.pf .form-select:focus{
+  border-color:var(--o-500)!important;background:#fff!important;box-shadow:0 0 0 3px rgba(242,106,27,.12)!important;outline:none!important}
+.form-control:disabled,.form-select:disabled{background:#F6F1EA!important;opacity:.85}
+label,.form-label,.pf .pf-field label{font-weight:600;color:var(--ink-2);font-size:.88rem}
+.form-check-input{border:1.5px solid #d3c5b6!important}
+.form-check-input:checked{background-color:var(--g-500)!important;border-color:var(--g-500)!important}
+
+/* ---------- kartu / panel ---------- */
+.card,.pt-list,.pt-filters,.pt-stat,.admin-feature-card,.pf .pf-panel,.pf .pf-hero,.pf .pf-card,.table-card,.panel,.stat-card,.progress-day-card,.modal-content{
+  background:#fff!important;border:1px solid var(--bd)!important;border-radius:var(--r)!important;box-shadow:var(--sh)!important}
+.dropdown-menu,.profile-dropdown{background:#fff!important;border:1px solid var(--bd)!important;border-radius:var(--r-sm)!important;box-shadow:var(--sh-md)!important;overflow:hidden}
+.card-header{background:#fff!important;border-bottom:1px solid var(--bd)!important;font-family:var(--serif);font-weight:700}
+.admin-feature-card,.progress-day-card{transition:border-color .2s,box-shadow .2s}
+.admin-feature-card:hover,.progress-day-card:hover{border-color:var(--o-200)!important;box-shadow:var(--sh-md)!important}
+.admin-feature-grid .admin-feature-card:nth-child(4n+1) > span{background:var(--o-50)!important;color:var(--o-600)!important}
+.admin-feature-grid .admin-feature-card:nth-child(4n+2) > span{background:var(--g-50)!important;color:var(--g-600)!important}
+.admin-feature-grid .admin-feature-card:nth-child(4n+3) > span{background:var(--y-50)!important;color:var(--y-600)!important}
+.admin-feature-grid .admin-feature-card:nth-child(4n+4) > span{background:var(--o-50)!important;color:var(--o-600)!important}
+.admin-feature-card > span{border-radius:12px!important}
+.admin-feature-card h3{font-size:1.15rem!important}
+.empty-state-icon{background:var(--o-50)!important;color:var(--o-600)!important}
+
+/* ---------- badge / alert ---------- */
+.badge,.pt-role,.pt-status,.petugas-app .pt-role,.petugas-app .pt-status{border:0!important;border-radius:999px!important;font-weight:600!important;padding:.35em .8em!important;box-shadow:none!important;letter-spacing:.01em}
+.pt-role,.petugas-app .pt-role{background:var(--o-50)!important;color:var(--o-700)!important}
+.pt-item[data-role="PML"] .pt-role,.petugas-app .pt-item[data-role="PML"] .pt-role{background:var(--g-50)!important;color:var(--g-700)!important}
+.pt-status,.petugas-app .pt-status,.badge.text-bg-success{background:var(--g-50)!important;color:var(--g-600)!important}
+.pt-status.is-off,.petugas-app .pt-status.is-off,.badge.text-bg-secondary,.badge.text-bg-light{background:#F1EBE3!important;color:var(--ink-2)!important}
+.alert{border:1px solid transparent!important;border-radius:var(--r-sm)!important;box-shadow:none}
+.alert-success{background:var(--g-50)!important;border-color:var(--g-100)!important;color:var(--g-700)!important}
+.alert-danger{background:#FCEFED!important;border-color:#F5D3CE!important;color:#8a2a20!important}
+.alert-warning{background:var(--y-50)!important;border-color:var(--y-100)!important;color:#7a5200!important}
+
+/* ---------- progress bar ---------- */
+.pt-bar,.petugas-app .pt-bar,.monitoring-track{height:6px!important;background:#F1EAE0!important;border:0!important;border-radius:99px!important;overflow:hidden}
+.pt-bar i,.petugas-app .pt-bar i,.monitoring-fill{background:var(--o-500)!important;border-radius:99px!important;border:0!important}
+
+/* ---------- navbar petugas (terang, bersih) ---------- */
+body nav.navbar.app-navbar,body.petugas-app nav.navbar.app-navbar,.petugas-app .app-navbar,.navbar.app-navbar{
+  background:#fff!important;background-color:#fff!important;background-image:none!important;
+  min-height:0!important;padding:.85rem 0!important;border:0!important;border-bottom:1px solid var(--bd)!important;box-shadow:none!important;position:relative}
+.app-navbar::after{display:block!important;content:""!important;position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,var(--o-500) 0,var(--y-400) 50%,var(--g-500) 100%)!important;opacity:.9}
+body nav.navbar.app-navbar .app-brand,body nav.navbar.app-navbar .app-brand strong,body nav.navbar.app-navbar .app-brand-copy{color:var(--ink)!important;text-shadow:none!important;font-family:var(--serif)!important;font-weight:700}
+body nav.navbar.app-navbar .app-brand small,body.petugas-app nav.navbar.app-navbar .app-brand small{color:var(--ink-3)!important;text-shadow:none!important;font-family:var(--sans)!important;font-weight:500}
+.petugas-app .app-brand-mark,.app-brand-mark,.navbar.app-navbar .app-brand-mark,.petugas-app .navbar.app-navbar .app-brand-mark{
+  background:var(--espresso)!important;color:var(--y-400)!important;border:0!important;border-radius:12px!important;box-shadow:none!important;transform:none}
+.profile-trigger{background:#fff!important;border:1px solid var(--bd)!important;border-radius:999px!important;padding:4px 6px 4px 16px!important;box-shadow:none!important}
+.profile-trigger:hover{border-color:var(--o-200)!important}
+.petugas-app .profile-avatar,.profile-avatar{background:var(--espresso)!important;color:var(--y-400)!important;border:0;border-radius:50%!important}
+.profile-name,.petugas-app .profile-name{color:var(--ink)!important}.profile-role,.petugas-app .profile-role{color:var(--ink-3)!important;font-weight:600}
+.profile-dropdown-head{background:var(--bg)!important}
+.profile-logout{font-weight:600;color:var(--ink)!important}.profile-logout:hover{background:var(--o-50)!important;color:var(--o-700)!important}
+
+/* ---------- dashboard petugas ---------- */
+.petugas-app .pt-hero{background:linear-gradient(180deg,#FFF6EA 0%,var(--bg) 100%)!important;border-bottom:1px solid var(--bd)!important}
+.petugas-app .pt-hero::before{display:none!important}
+.petugas-app .pt-hero h1{font-size:clamp(1.9rem,3.3vw,2.7rem)!important;line-height:1.12;font-weight:700}
+.petugas-app .pt-hero h1 span,.petugas-app .pt-hero h1 em,.petugas-app .pt-hero h1 b{color:var(--o-500)!important;font-weight:600}
+.petugas-app .pt-hero p{color:var(--ink-2)!important}
+.petugas-app .pt-today{color:var(--o-700)!important;font-weight:600}
+.petugas-app .pt-stat{padding:14px 16px!important}
+.petugas-app .pt-stat strong{font-family:var(--serif);color:var(--ink)!important;font-size:2rem!important;font-weight:600}
+.petugas-app .pt-stat span{color:var(--ink-3)!important;font-weight:600}
+.petugas-app .pt-item{border-bottom:1px solid var(--bd-2)!important;transition:background .15s}
+.petugas-app .pt-item:last-child{border-bottom:0!important}
+.petugas-app .pt-item::before{width:3px!important;background:var(--o-500)!important}
+.petugas-app .pt-item[data-role="PML"]::before{background:var(--g-500)!important}
+.petugas-app .pt-item:hover{background:#FFFBF6!important}
+.petugas-app .pt-name{font-family:var(--serif);font-size:1.15rem!important;font-weight:600}
+.petugas-app .page-eyebrow,.petugas-app .muted-label,.petugas-app .progress-section-kicker,.page-eyebrow,.muted-label{color:var(--o-700)!important;font-weight:700!important;letter-spacing:.1em!important;text-transform:uppercase!important;font-size:.7rem!important}
+
+/* ---------- admin ---------- */
+.admin-shell{background:transparent!important}
+.admin-topbar{background:#fff!important;backdrop-filter:none!important;border-bottom:1px solid var(--bd)!important;box-shadow:none!important;position:relative}
+.admin-topbar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,var(--o-500) 0,var(--y-400) 50%,var(--g-500) 100%);opacity:.9}
+.admin-topbar strong{font-family:var(--serif);color:var(--ink)!important;font-weight:600}
+.admin-topbar-kicker{color:var(--o-700)!important;font-weight:700!important;letter-spacing:.08em!important;text-transform:uppercase!important;font-size:.66rem!important}
+.admin-brand-mark{background:var(--espresso)!important;color:var(--y-400)!important;border:0!important;box-shadow:none!important;transform:none;border-radius:12px!important}
+.admin-topbar-date,.admin-topbar-user{background:transparent;border:1px solid var(--bd);border-radius:99px;padding:4px 12px;color:var(--ink-2)!important;font-weight:500}
+.admin-topbar-logout{background:var(--espresso)!important;color:#fff!important;border:0!important;border-radius:99px!important;font-weight:600}
+.admin-topbar-logout:hover{background:var(--espresso-2)!important}
+.admin-sidebar{background:var(--espresso)!important}
+.admin-side-link.active{background:rgba(233,162,43,.16)!important;color:#FFD9A0!important;border:0!important}
+.admin-welcome-hero{background:radial-gradient(120% 140% at 85% 0%,rgba(242,106,27,.38) 0%,transparent 55%),linear-gradient(135deg,var(--espresso) 0%,var(--espresso-2) 100%)!important;border:0!important;border-radius:22px!important;box-shadow:var(--sh-md)!important;color:#fff}
+.admin-welcome-hero h1,.admin-welcome-hero h2{color:#fff!important;text-shadow:none;font-weight:600}
+.admin-welcome-hero h1 span,.admin-welcome-hero h2 span,.admin-welcome-hero em{color:var(--y-400)!important}
+.admin-welcome-hero p{color:#E2D6CB!important}
+.admin-welcome-eyebrow{background:rgba(255,255,255,.08)!important;color:#F4DDBB!important;border:1px solid rgba(255,255,255,.16);border-radius:99px;font-weight:600}
+.welcome-icon{background:linear-gradient(135deg,var(--o-500),var(--y-400))!important;border:0!important;color:#fff!important;box-shadow:0 18px 40px -16px rgba(242,106,27,.7)!important}
+.welcome-float{background:rgba(255,255,255,.96)!important;color:var(--ink)!important;border:0!important;border-radius:12px!important;box-shadow:0 10px 24px -12px rgba(0,0,0,.5)!important;font-weight:600}
+.welcome-orbit{border-color:rgba(255,255,255,.14)!important}
+.page-heading{border-bottom:1px solid var(--bd);padding-bottom:14px}
+.admin-feature-action{background:#fff!important;border:1px solid var(--bd)!important;border-left:3px solid var(--g-500)!important;border-radius:var(--r)!important;box-shadow:var(--sh)!important;color:var(--ink)!important}
+.admin-feature-action strong{color:var(--ink)!important;font-family:var(--serif);font-size:1.1rem;font-weight:600}
+.admin-feature-action span{color:var(--ink-3)!important}
+
+/* ---------- tabel ---------- */
+.table{--bs-table-bg:transparent;border-color:var(--bd-2)}
+.table thead th,.table>thead>tr>th{background:#FDFAF6!important;color:var(--ink-3)!important;font-weight:700;font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;border-bottom:1px solid var(--bd)!important}
+.table tbody tr:hover>*{background:#FFFBF6!important}
+.table-responsive,.table-scroll{border:1px solid var(--bd);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);background:#fff}
+.pagination{--bs-pagination-active-bg:var(--espresso);--bs-pagination-active-border-color:var(--espresso);--bs-pagination-color:var(--ink-2);--bs-pagination-border-color:var(--bd)}
+
+/* ---------- login / auth ---------- */
+body.auth-body{background:var(--bg)!important}
+.auth-shell::before{display:none!important}
+.auth-layout,.auth-shell{width:100%!important;max-width:none!important;margin:0!important}
+.auth-layout{padding:0!important}
+.auth-intro{background:radial-gradient(90% 70% at 20% 100%,rgba(242,106,27,.35) 0%,transparent 60%),radial-gradient(70% 60% at 90% 0%,rgba(233,162,43,.22) 0%,transparent 60%),var(--espresso)!important;position:sticky}
+.auth-intro::after{content:none}
+.auth-brand{background:transparent;border-radius:0;box-shadow:none;padding:0}
+.auth-brand img{background:#fff;border-radius:18px;padding:12px;width:96px!important}
+.auth-brand strong{color:#fff!important;font-family:var(--serif)!important;font-weight:700;font-size:2.6rem!important}
+.auth-brand-desc{color:#E2D6CB!important}
+.auth-brand-org{color:var(--y-400)!important;background:transparent;border:1px solid rgba(233,162,43,.45);border-radius:99px;padding:3px 14px;margin-top:8px;font-weight:600}
+.auth-card{border:1px solid var(--bd)!important;border-radius:20px!important;box-shadow:var(--sh-md)!important;background:#fff!important}
+.auth-head h1{font-family:var(--serif)!important;font-size:1.9rem!important;font-weight:600;color:var(--ink)!important}
+.auth-head p,.auth-foot{color:var(--ink-3)!important}
+.au-alt{border-top:1px solid var(--bd-2)!important}
+.au-alt a,.au-row a{color:var(--o-600)!important;font-weight:600}
+.auth-optional{border:1px dashed var(--bd)!important;background:var(--bg)!important}
+.au-input>i{color:var(--ink-3)!important}
+.au-input:focus-within>i{color:var(--o-500)!important}
+@media (max-width:900px){.auth-intro{position:static;height:auto;padding:30px 20px 36px}}
+
+/* ---------- form progress (.pf) ---------- */
+.pf .pf-hero{background:linear-gradient(120deg,#FFF6EA,#fff)!important;padding:18px 22px!important;display:flex;align-items:center;gap:16px}
+.pf .pf-hero-icon,.pf .pf-date-icon,.pf .pf-round{background:var(--espresso)!important;color:var(--y-400)!important;border:0!important;border-radius:12px!important;box-shadow:none!important}
+.pf .pf-hero p{color:var(--ink-2)!important}
+.pf .pf-hero h1{font-size:clamp(1.4rem,2.6vw,1.9rem)!important}
+.pf .pf-crumbs a{color:var(--o-700)!important;font-weight:600}
+.pf .pf-banner{background:var(--espresso)!important;color:#fff!important;border:0!important;border-radius:var(--r-sm)!important;box-shadow:none!important;font-family:var(--serif);font-weight:700;border-left:3px solid var(--o-500)!important}
+.pf .pf-banner i{color:var(--y-400)!important}
+.pf .pf-card-head{background:#FDFAF6!important;border-bottom:1px solid var(--bd)!important}
+.pf .pf-num,.pf .pf-step-no{background:var(--o-500)!important;color:#fff!important;border:0!important;box-shadow:none!important}
+.pf .pf-h2-bar::before,.pf .pf-pin{background:var(--o-500)!important}
+.pf .pf-icon-btn{background:#fff!important;color:var(--ink-3)!important;border:1px solid var(--bd)!important;border-radius:10px!important}
+.pf .pf-icon-btn:hover{background:var(--o-50)!important;color:var(--o-700)!important;border-color:var(--o-200)!important}
+.pf .pf-icon-danger:hover{background:#FCEFED!important;color:#b3261e!important;border-color:#f0c4be!important}
+.pf .pf-hint{background:var(--y-50)!important;border:1px solid var(--y-100)!important;border-radius:var(--r-sm)!important}
+.pf .pf-block,.pf [class*="pf-activity"],.pf .pf-detail,.pf .pf-sub{background-color:#FDFAF6!important;border-color:var(--bd)!important}
+.pf-output-option{background:#FDFAF6!important;border:1px solid var(--bd)!important;border-radius:var(--r-sm)!important;color:var(--ink)!important;font-weight:600}
+.pf-output-option:has(input:checked){background:var(--g-50)!important;border-color:var(--g-500)!important}
+.pf textarea.form-control,.pf textarea.pf-issue-textarea,.pf input[type=time].form-control{font-family:var(--sans)!important}
+.pf textarea.pf-issue-textarea{width:100%!important;min-height:130px}
+.documentation-section{background:#FDFAF6!important;border:1px solid var(--bd)!important;border-radius:var(--r)!important;box-shadow:none!important}
+.documentation-row{background:#fff!important;border:1px solid var(--bd)!important;border-radius:var(--r-sm)!important}
+.documentation-preview,.doc-photo-preview{background:#FDFAF6!important;border:1px dashed #dccdbd!important;border-radius:var(--r-sm)!important;color:var(--ink-3)!important}
+.doc-camera-btn{background:var(--espresso)!important;color:#fff!important;border-color:var(--espresso)!important}
+.doc-camera-btn:hover{background:var(--espresso-2)!important;color:#fff!important}
+.doc-photo-status{font-weight:500;color:var(--ink-2)}
+.doc-photo-info{background:#FDFAF6;border:1px solid var(--bd);border-radius:var(--r-sm);padding:8px 10px;font-size:.82rem}
+.doc-map-link{font-weight:600;color:var(--o-600)!important}
+.doc-gps-saved{color:var(--ink-2)!important}
+.documentation-remove{background:#fff!important;color:#b3261e!important;border-color:#f0c4be!important}
+.eyebrow{color:var(--o-700)!important;font-weight:700!important;letter-spacing:.1em}
+
+/* ---------- footer, scrollbar ---------- */
+.app-footer,.petugas-app .app-footer{color:var(--ink-3)!important;border-top:1px solid var(--bd)!important}
+*::-webkit-scrollbar{width:10px;height:10px}
+*::-webkit-scrollbar-thumb{background:#e3d7c9;border-radius:99px;border:2px solid var(--bg)}
+*::-webkit-scrollbar-thumb:hover{background:#cdbba7}
+
+/* ---------- mobile ---------- */
+@media (max-width:767px){
+  .petugas-app .pt-hero h1{font-size:1.8rem!important}
+  .petugas-app .pt-stats{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+  .petugas-app .pt-stat{padding:10px!important}
+  .petugas-app .pt-stat strong{font-size:1.5rem!important}
+  body nav.navbar.app-navbar .app-brand small{display:none!important}
+  .profile-trigger{padding:3px!important}.profile-text{display:none!important}
+  .pf .pf-hero{padding:14px!important}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body .admin-topbar .admin-brand-mark,body .admin-topbar-brand .admin-brand-mark{background:var(--espresso)!important;background-image:none!important;color:var(--y-400)!important}
+
+
+/* Admin dashboard welcome copy hierarchy */
+.admin-welcome-copy h1{font-size:clamp(2rem,4vw,3.25rem)!important;line-height:1.12!important;margin-bottom:10px!important}
+.admin-welcome-copy h1 span{color:inherit!important}
+.admin-welcome-copy .admin-welcome-tagline{
+  margin:0 0 13px!important;color:#F4DDBB!important;font-size:clamp(1rem,1.7vw,1.28rem)!important;
+  line-height:1.45!important;font-weight:700!important;letter-spacing:-.015em
+}
+.admin-welcome-copy p{max-width:680px!important;margin-bottom:0!important;font-size:.96rem!important;line-height:1.75!important}
+@media(max-width:575px){.admin-welcome-copy h1{font-size:2rem!important}}
